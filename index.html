@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS | Desalination & Climate Resilience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --deep: #0B132B;
+      --deep-2: #101C3D;
+      --aqua: #48CAE4;
+      --white: #FFFFFF;
+      --muted: #BBD7E2;
+      --amber: #FFB703;
+      --green: #4ADE80;
+      --glass: rgba(255, 255, 255, 0.09);
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Roboto", system-ui, sans-serif;
+      background: var(--deep);
+      color: var(--white);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px clamp(22px, 5vw, 72px);
+      background: rgba(11, 19, 43, 0.84);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(72, 202, 228, 0.25);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+    }
+
+    .logo-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border: 2px solid var(--aqua);
+      border-radius: 50%;
+      box-shadow: 0 0 24px rgba(72, 202, 228, 0.55);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 2vw, 30px);
+      color: var(--muted);
+      font-size: 0.94rem;
+      font-weight: 500;
+    }
+
+    .nav-links a { transition: color 0.25s ease; }
+    .nav-links a:hover { color: var(--aqua); }
+
+    section { padding: 110px clamp(22px, 6vw, 96px); }
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      position: relative;
+      background:
+        linear-gradient(180deg, rgba(11,19,43,0.25), rgba(11,19,43,0.92)),
+        url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=80") center/cover;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 40%, rgba(72,202,228,0.24), transparent 38%);
+      pointer-events: none;
+    }
+
+    .hero-content { position: relative; z-index: 1; max-width: 980px; }
+
+    .eyebrow {
+      color: var(--aqua);
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      margin-bottom: 18px;
+    }
+
+    h1, h2, h3 { font-family: "Montserrat", sans-serif; line-height: 1.15; }
+
+    h1 {
+      font-size: clamp(3.1rem, 8vw, 7.5rem);
+      font-weight: 800;
+      margin-bottom: 22px;
+      text-shadow: 0 12px 40px rgba(0,0,0,0.5);
+    }
+
+    .subhead {
+      font-size: clamp(1.15rem, 2vw, 1.55rem);
+      color: #E7FBFF;
+      max-width: 880px;
+      margin: 0 auto 22px;
+      font-weight: 500;
+    }
+
+    .hero p:not(.eyebrow):not(.subhead) {
+      color: var(--muted);
+      max-width: 820px;
+      margin: 0 auto 34px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 28px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--aqua), #90E0EF);
+      color: var(--deep);
+      font-weight: 800;
+      box-shadow: 0 12px 35px rgba(72,202,228,0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 16px 48px rgba(72,202,228,0.48); }
+
+    .split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(34px, 6vw, 82px);
+      align-items: center;
+    }
+
+    .alt { background: var(--deep-2); }
+    .light { background: #F7FCFF; color: var(--deep); }
+    .section-title { font-size: clamp(2.1rem, 5vw, 4.2rem); margin-bottom: 22px; }
+    .section-title span { color: var(--aqua); }
+    .lead { color: var(--muted); font-size: 1.08rem; margin-bottom: 24px; }
+    .light .lead { color: #40546B; }
+
+    .process-list { display: grid; gap: 16px; }
+    .process-item {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 15px;
+      align-items: start;
+      padding: 18px;
+      background: var(--glass);
+      border: 1px solid rgba(72,202,228,0.18);
+      border-radius: 20px;
+    }
+
+    .number {
+      width: 44px; height: 44px; display: grid; place-items: center;
+      border-radius: 14px; background: rgba(72,202,228,0.15); color: var(--aqua); font-weight: 800;
+    }
+
+    .diagram {
+      min-height: 420px;
+      padding: 28px;
+      border-radius: 34px;
+      background: linear-gradient(145deg, rgba(72,202,228,0.18), rgba(255,255,255,0.05));
+      border: 1px solid rgba(72,202,228,0.35);
+      box-shadow: var(--shadow), inset 0 0 50px rgba(72,202,228,0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pipe { height: 22px; border-radius: 99px; background: linear-gradient(90deg, #0077B6, var(--aqua)); margin: 38px 0; position: relative; }
+    .pipe::after { content: "→"; position: absolute; right: 12px; top: -14px; font-size: 2rem; color: var(--white); }
+    .plant-stage { padding: 18px; border: 1px solid rgba(255,255,255,0.2); border-radius: 20px; background: rgba(11,19,43,0.55); margin-bottom: 14px; }
+    .membrane { border: 2px dashed var(--aqua); box-shadow: 0 0 26px rgba(72,202,228,0.45); }
+
+    .centered { text-align: center; max-width: 980px; margin: auto; }
+    .electrolysis { margin-top: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .cell { min-height: 270px; border-radius: 30px; padding: 26px; background: rgba(72,202,228,0.10); border: 1px solid rgba(72,202,228,0.36); box-shadow: inset 0 0 45px rgba(72,202,228,0.12); }
+    .bubble { display: inline-block; width: 16px; height: 16px; border-radius: 50%; background: var(--aqua); margin: 8px; animation: float 2.6s infinite ease-in-out; }
+    .bubble:nth-child(2) { animation-delay: .4s; } .bubble:nth-child(3) { animation-delay: .8s; }
+    @keyframes float { 0%,100% { transform: translateY(20px); opacity: .45; } 50% { transform: translateY(-35px); opacity: 1; } }
+
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 38px; }
+    .card { padding: 32px; border-radius: 28px; background: rgba(255,255,255,0.08); border: 1px solid rgba(72,202,228,0.22); transition: transform .25s ease, border-color .25s ease, background .25s ease; }
+    .card:hover { transform: translateY(-10px); border-color: var(--aqua); background: rgba(72,202,228,0.13); }
+    .icon { font-size: 2.8rem; margin-bottom: 18px; }
+
+    .climate { background: radial-gradient(circle at right, rgba(255,183,3,0.17), transparent 34%), #080D1D; }
+    .climate .section-title span, .climate strong { color: var(--amber); }
+    .split-visual { min-height: 360px; border-radius: 34px; background: linear-gradient(90deg, rgba(134,69,19,.9) 0 50%, rgba(44,130,86,.9) 50%), url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80") center/cover; border: 1px solid rgba(255,183,3,0.36); box-shadow: var(--shadow); position: relative; }
+    .split-visual::after { content: "DROUGHT  |  RESILIENCE"; position: absolute; bottom: 24px; left: 28px; right: 28px; display: flex; justify-content: space-between; font-weight: 800; letter-spacing: .12em; color: #fff; }
+
+    .products { display: grid; grid-template-columns: 1fr 1.2fr; gap: 34px; align-items: start; }
+    .tabs { display: grid; gap: 14px; }
+    .tab { padding: 20px; border: 1px solid rgba(72,202,228,0.25); border-radius: 20px; background: rgba(255,255,255,0.07); }
+    .sphere { min-height: 380px; display: grid; place-items: center; border-radius: 34px; background: radial-gradient(circle, rgba(72,202,228,0.25), rgba(255,255,255,0.04)); border: 1px solid rgba(72,202,228,0.28); }
+    .orb { width: 210px; height: 210px; border-radius: 50%; background: radial-gradient(circle at 32% 28%, #fff, var(--aqua) 18%, #0077B6 62%, #051022); box-shadow: 0 0 70px rgba(72,202,228,0.55); display: grid; place-items: center; font-size: 2.4rem; font-weight: 800; }
+
+    .map { min-height: 390px; border-radius: 34px; background: radial-gradient(circle at 72% 58%, rgba(74,222,128,.45), transparent 8%), radial-gradient(circle at 62% 42%, rgba(74,222,128,.45), transparent 7%), radial-gradient(circle at 46% 55%, rgba(72,202,228,.35), transparent 16%), linear-gradient(145deg, #14213D, #071126); border: 1px solid rgba(72,202,228,.28); box-shadow: var(--shadow); display: grid; place-items: center; color: var(--aqua); font-family: Montserrat, sans-serif; font-size: clamp(2rem, 5vw, 4rem); font-weight: 800; }
+
+    footer { padding: 70px clamp(22px, 6vw, 96px); background: #050914; border-top: 1px solid rgba(72,202,228,0.28); text-align: center; }
+    .team { color: var(--aqua); font-family: Montserrat, sans-serif; font-size: 2rem; margin-bottom: 16px; }
+    .names { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; margin: 18px 0; color: #E7FBFF; font-weight: 700; }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .split, .products, .electrolysis, .cards { grid-template-columns: 1fr; }
+      section { padding-block: 86px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <a class="logo" href="#hero"><span class="logo-mark">N</span> NEXUS</a>
+    <div class="nav-links">
+      <a href="#desalination">Desalination</a>
+      <a href="#chlor-alkali">Chlor-Alkali</a>
+      <a href="#elnino">El Niño Defense</a>
+      <a href="#india">India's Future</a>
+      <a href="#conclusion">Conclusion</a>
+    </div>
+  </nav>
+
+  <section id="hero" class="hero">
+    <div class="hero-content">
+      <p class="eyebrow">Next-generation water security</p>
+      <h1>Turning the Ocean into an Oasis.</h1>
+      <p class="subhead">Solving the global water crisis and building climate resilience through next-generation desalination and zero-waste chemical engineering.</p>
+      <p>Freshwater makes up only 2.5% of the Earth's water. As populations surge and climate patterns become volatile, we must turn to the oceans. Desalination is not just about producing drinking water anymore—it is the foundation of a sustainable, drought-proof future.</p>
+      <a class="btn" href="#desalination">Explore the Technology →</a>
+    </div>
+  </section>
+
+  <section id="desalination" class="split">
+    <div>
+      <p class="eyebrow">Reverse osmosis dashboard</p>
+      <h2 class="section-title">The Science of <span>Desalination</span></h2>
+      <p class="lead">Desalination removes dissolved salts and minerals from seawater to produce fresh, potable water. Modern plants primarily use Reverse Osmosis (RO).</p>
+      <div class="process-list">
+        <div class="process-item"><span class="number">01</span><p><strong>Intake:</strong> Raw seawater is drawn in and filtered for debris.</p></div>
+        <div class="process-item"><span class="number">02</span><p><strong>High Pressure:</strong> Massive pumps push water against a semi-permeable membrane.</p></div>
+        <div class="process-item"><span class="number">03</span><p><strong>Separation:</strong> Fresh water passes through microscopic pores, leaving concentrated brine.</p></div>
+        <div class="process-item"><span class="number">04</span><p><strong>Distribution:</strong> Pure water is re-mineralized and sent to the city grid.</p></div>
+      </div>
+    </div>
+    <div class="diagram" aria-label="Reverse osmosis process diagram">
+      <div class="plant-stage">🌊 Seawater Intake</div>
+      <div class="pipe"></div>
+      <div class="plant-stage">🧱 Pre-Filters</div>
+      <div class="pipe"></div>
+      <div class="plant-stage membrane">⚙️ RO Membrane: Fresh Water + Brine</div>
+      <div class="pipe"></div>
+      <div class="plant-stage">🏙️ City Distribution Grid</div>
+    </div>
+  </section>
+
+  <section id="chlor-alkali" class="alt">
+    <div class="centered">
+      <p class="eyebrow">Closing the loop</p>
+      <h2 class="section-title">The <span>Chlor-Alkali</span> Revolution</h2>
+      <p class="lead">The biggest challenge of traditional desalination is leftover toxic brine. The Chlor-Alkali Process turns this waste into industrial treasure by using electrolysis to break salt and water into valuable chemicals.</p>
+    </div>
+    <div class="electrolysis">
+      <div class="cell"><h3>Hydrogen Side</h3><p>H₂ bubbles rise as clean fuel potential.</p><span class="bubble"></span><span class="bubble"></span><span class="bubble"></span></div>
+      <div class="cell"><h3>Chlorine Side</h3><p>Cl₂ is captured for disinfection and manufacturing.</p><span class="bubble"></span><span class="bubble"></span><span class="bubble"></span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="centered">
+      <p class="eyebrow">Benefits</p>
+      <h2 class="section-title">From Waste Stream to <span>Value Stream</span></h2>
+    </div>
+    <div class="cards">
+      <article class="card"><div class="icon">♻️</div><h3>Zero Liquid Discharge</h3><p>Eliminates the need to dump toxic, super-salty brine back into the ocean, protecting coral reefs and marine ecosystems.</p></article>
+      <article class="card"><div class="icon">⚙️</div><h3>Economic Viability</h3><p>Selling chemical by-products offsets the large electricity costs of running pumps and treatment systems.</p></article>
+      <article class="card"><div class="icon">🌿</div><h3>Industrial Synergy</h3><p>Creates localized supply chains so coastal cities can produce water and chemicals for manufacturing in one place.</p></article>
+    </div>
+  </section>
+
+  <section id="elnino" class="climate split">
+    <div class="split-visual" aria-label="Drought and irrigated land comparison"></div>
+    <div>
+      <p class="eyebrow">Climate resilience</p>
+      <h2 class="section-title">Drought-Proofing Against <span>Super El Niño</span></h2>
+      <p class="lead">Super El Niño events disrupt global weather, causing monsoon failures and multi-year droughts. Traditional sources—rivers, lakes, and aquifers—can dry up.</p>
+      <p><strong>Climate-Independent Water:</strong> Desalination is immune to droughts. Integrated Chlor-Alkali plants can guarantee continuous water for people and emergency crop irrigation, supporting food security when rains fail.</p>
+    </div>
+  </section>
+
+  <section class="products">
+    <div>
+      <p class="eyebrow">Wealth from waste</p>
+      <h2 class="section-title">Mining the Brine: <span>Products Created</span></h2>
+      <p class="lead">Instead of waste, we create the building blocks of modern industry.</p>
+      <div class="tabs">
+        <div class="tab"><strong>⚡ Green Hydrogen (H₂):</strong> Clean-burning fuel for plant power, vehicles, and energy storage.</div>
+        <div class="tab"><strong>💧 Chlorine (Cl₂):</strong> Used for drinking-water disinfection, PVC pipes, medical supplies, and sanitation products.</div>
+        <div class="tab"><strong>🧼 Sodium Hydroxide (NaOH):</strong> Essential in paper, aluminum, soaps, and textiles.</div>
+      </div>
+    </div>
+    <div class="sphere"><div class="orb">H₂<br>Cl₂<br>NaOH</div></div>
+  </section>
+
+  <section id="india" class="alt split">
+    <div>
+      <p class="eyebrow">Implementation roadmap</p>
+      <h2 class="section-title">The Roadmap for <span>India</span></h2>
+      <p class="lead"><strong>The Global Standard:</strong> Countries like Israel and the UAE use desalination to sustain water security in dry regions.</p>
+      <p><strong>India's Current State:</strong> Coastal cities are already leading the way, with plants in Minjur and Nemmeli adding hundreds of millions of liters of water to the grid daily.</p>
+      <p><strong>The Next Step:</strong> Upgrade plants with Chlor-Alkali reactors, power the process with coastal solar energy, and build public-private partnerships to distribute by-products to manufacturing.</p>
+    </div>
+    <div class="map">7,500 km<br>Coastline</div>
+  </section>
+
+  <section id="conclusion" class="light">
+    <div class="centered">
+      <p class="eyebrow">Conclusion</p>
+      <h2 class="section-title">A Sustainable Blueprint</h2>
+      <p class="lead">We do not have to choose between fresh water, industrial growth, and environmental protection. By combining desalination with the Chlor-Alkali process, we transform a heavy-footprint necessity into a zero-waste engine of prosperity.</p>
+      <p>It is a vital shield against climate anomalies like Super El Niño and a stepping stone toward true water and resource independence.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="team">Project By Team: NEXUS</div>
+    <p>Innovators</p>
+    <div class="names"><span>G Avirakshan</span><span>V P Visnu Varadhan</span><span>R Ashwin</span></div>
+    <p>“Forging solutions for a sustainable tomorrow.”</p>
+  </footer>
+</body>
+  </html>
+  
